@@ -5,11 +5,9 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
-import FeedScreen from "../screens/FeedScreen";
+import BottomTabs from "./BottomTabs";
 import PostDetailScreen from "../screens/PostDetailScreen";
-import ProfileScreen from "../screens/ProfileScreen";
 import { getCatPosts } from "../services/catApi";
-import { user } from "../data/mockData";
 
 const Stack = createNativeStackNavigator();
 
@@ -51,18 +49,22 @@ export default function AppNavigator() {
           }}
         >
           <Stack.Screen
-            name="Feed"
-            options={({ navigation }) => ({
+            name="MainTabs"
+            options={{
               title: "Instagram",
               headerRight: () => (
-                <Pressable onPress={() => navigation.navigate("Profile")}>
-                  <Ionicons name="person-circle-outline" size={28} color="#262626" />
+                <Pressable>
+                  <Ionicons
+                    name="paper-plane-outline"
+                    size={26}
+                    color="#262626"
+                  />
                 </Pressable>
               ),
-            })}
+            }}
           >
             {(props) => (
-              <FeedScreen
+              <BottomTabs
                 {...props}
                 posts={posts}
                 loading={loading}
@@ -78,15 +80,6 @@ export default function AppNavigator() {
               title: "Publicación",
             }}
           />
-
-          <Stack.Screen
-            name="Profile"
-            options={{
-              title: user.username,
-            }}
-          >
-            {(props) => <ProfileScreen {...props} posts={posts} />}
-          </Stack.Screen>
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
