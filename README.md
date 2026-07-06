@@ -8,9 +8,9 @@ El feed está hecho con FlatList, no con map, para cumplir con la optimización 
 También configuramos algunas cosas propias de una app móvil, como SafeAreaView para que nada choque con el notch, StatusBar para que se vea bien la barra superior, y el ícono y SplashScreen desde app.json.
 
 Para ejecutar el proyecto:
-- Clonar el repositorio de GitHub.
-- Abrir la terminal en la carpeta del proyecto.
-- Ejecutar npm install.
-- Ejecutar npx expo start --tunnel -c.
-- Escanear el QR con Expo Go.
+- Clonar el repositorio de GitHub
+- Abrir la terminal en la carpeta del proyecto
+- Ejecutar npm i
+- Ejecutar npx expo start --tunnel 
+- Escanear el QR con Expo Go
 - ¡Ya podés mirar nuestro clon móvil de Instagram!
